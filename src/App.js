@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { databases } from '../config/appwrite';
+import { databases } from './config/appwrite';
 
 const App = () => {
 const [notes, setNotes] = useState()
