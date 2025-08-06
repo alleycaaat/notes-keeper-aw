@@ -1,7 +1,7 @@
 import AddNote from './AddNote';
 import Note from './Note';
 
-const NotesList = ({ notes, addNote }) => {
+const NotesList = ({ notes, addNote,deleteNote, editNote }) => {
 
     return (
         <div className='wrapper'>
@@ -11,7 +11,9 @@ const NotesList = ({ notes, addNote }) => {
                         <Note
                             id={note.$id}
                             notetext={note.note}
-                            date={note.createdAt.slice(0,10)}
+                            date={note.createdAt.slice(0, 10)}
+                            deleteNote={deleteNote}
+                            editNote={editNote}
                         />
                     </div>
                 ))}

@@ -1,10 +1,10 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from 'react';
 import { databases } from './config/appwrite';
+import { ID } from 'appwrite';
 
 import NotesList from './components/NotesList';
 import './styles.scss';
-import { ID } from 'appwrite';
 
 const App = () => {
     const [notes, setNotes] = useState([]);
@@ -42,11 +42,26 @@ const App = () => {
         }
     }
 
+    const editNote = async (id, edits) => {
+            try {
+                return databases.updateDocument(
+                    DATABASE_ID,
+                    COLLECTION_ID,
+                    id,
+                    edits,
+                );
+            } catch (e) {
+                console.error(e.message);
+            }
+        };
+
+
     return (
         <div id='container'>
             <NotesList
                 notes={notes}
                 addNote={addNote}
+                editNote={editNote}
             />
         </div>
     );
