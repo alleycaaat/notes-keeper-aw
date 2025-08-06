@@ -23,3 +23,56 @@ body {
     align-items: center;
     justify-content: center;
 }
+
+//display all notes
+.notes-list {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+//individual note mapped on NotesList
+.note {
+    background-color: lavender;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 90%;
+}
+
+//the 'inner' part of the note, holds the noteText, data and icons
+.inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 170px;
+}
+
+//holdes the date and icons
+.note-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+
+
+@media screen and (min-width: 700px) {
+    .note {
+        width: 40%;
+    }
+}
+
+@media screen and (min-width: 990px) {
+    .note {
+        width: 29%;
+    }
+}
