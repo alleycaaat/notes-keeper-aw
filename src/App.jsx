@@ -46,6 +46,7 @@ const App = () => {
         <div id='container'>
             <NotesList
                 notes={notes}
+                addNote={addNote}
             />
         </div>
     );
