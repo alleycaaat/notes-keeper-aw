@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useEffect,useState } from 'react';
 import { databases, DATABASE_ID, COLLECTION_ID } from './config/appwrite';
 import { ID } from 'appwrite';
