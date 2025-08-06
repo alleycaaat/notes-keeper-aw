@@ -44,6 +44,14 @@ body {
     flex-direction: column;
     justify-content: space-between;
     width: 90%;
+    //format the last note on screen used to type a new note
+    &.new {
+        background-color: rgba(159, 93, 182, 0.6);
+        color: #000;
+        ::placeholder {
+            color: #000;
+        }
+    }
 }
 
 //the 'inner' part of the note, holds the noteText, data and icons
@@ -52,6 +60,62 @@ body {
     flex-direction: column;
     justify-content: space-between;
     min-height: 170px;
+}
+
+//AddNote
+textarea {
+    border: none;
+    resize: none;
+    padding: 3px;
+    background-color: rgba(0, 0, 0, 0);
+    white-space: pre-wrap;
+    :focus {
+        outline: solid 1px #000;
+    }
+}
+
+//save button
+.save {
+    background-color: #5a1075;
+    border: 2px solid #5a1075;
+    margin-top: 5px;
+    border-radius: 15px;
+    padding: 5px 10px;
+    color: #fff;
+    &:hover {
+        cursor: hover;
+        background-color: turquoise;
+        border: 2px solid #fff;
+    }
+}
+
+//icons
+.wrap-icons {
+    //button&.edit {
+    height: 27px;
+    //background-color: none;
+    padding: 3px;
+    border: none;
+    .icons {
+        cursor: pointer;
+        height: 100%;
+        margin: 2px;
+        &:hover {
+            border: none;
+            border-radius: 20%;
+            background-color: lightGrey;
+        }
+    }
+    .edit {
+        font-size: 19px;
+    }
+    .delete,
+    .cancel {
+        font-size: 23px;
+    }
+    .saved {
+        font-size: 31px;
+    }
 }
 
 //holdes the date and icons
