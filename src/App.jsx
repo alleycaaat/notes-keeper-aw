@@ -1,7 +1,9 @@
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
 import { databases } from './config/appwrite';
+
 import NotesList from './components/NotesList';
+import './styles.scss'
 
 const App = () => {
     const [notes, setNotes] = useState([]);

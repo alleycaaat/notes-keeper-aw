@@ -8,9 +8,9 @@ const NotesList = ({ notes }) => {
                 {notes.map((note, i) => (
                     <div className='note' key={i}>
                         <Note
-                            id={note.id}
+                            id={note.$id}
                             notetext={note.note}
-                            date={note.createdAt}
+                            date={note.createdAt.slice(0,10)}
                         />
                     </div>
                 ))}
