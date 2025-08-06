@@ -40,12 +40,73 @@ body {
   justify-content: space-between;
   width: 90%;
 }
+.note.new {
+  background-color: rgba(159, 93, 182, 0.6);
+  color: #000;
+}
+.note.new ::-moz-placeholder {
+  color: #000;
+}
+.note.new ::placeholder {
+  color: #000;
+}
 
 .inner {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 170px;
+}
+
+textarea {
+  border: none;
+  resize: none;
+  padding: 3px;
+  background-color: rgba(0, 0, 0, 0);
+  white-space: pre-wrap;
+}
+textarea :focus {
+  outline: solid 1px #000;
+}
+
+.save {
+  background-color: #5a1075;
+  border: 2px solid #5a1075;
+  margin-top: 5px;
+  border-radius: 15px;
+  padding: 5px 10px;
+  color: #fff;
+}
+.save:hover {
+  cursor: hover;
+  background-color: turquoise;
+  border: 2px solid #fff;
+}
+
+.wrap-icons {
+  height: 27px;
+  padding: 3px;
+  border: none;
+}
+.wrap-icons .icons {
+  cursor: pointer;
+  height: 100%;
+  margin: 2px;
+}
+.wrap-icons .icons:hover {
+  border: none;
+  border-radius: 20%;
+  background-color: lightGrey;
+}
+.wrap-icons .edit {
+  font-size: 19px;
+}
+.wrap-icons .delete,
+.wrap-icons .cancel {
+  font-size: 23px;
+}
+.wrap-icons .saved {
+  font-size: 31px;
 }
 
 .note-footer {
