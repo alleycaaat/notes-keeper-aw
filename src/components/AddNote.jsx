@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
-const AddNote = () => {
+const AddNote = ({ addNote }) => {
     const [noteText, setNoteText] = useState('');
-    const count = 200;
+    const count = 250;
 
     const handleChange = (e) => {
         const value = e.target.value;
@@ -12,18 +12,38 @@ const AddNote = () => {
         }
     };
 
-  return (
-      <div className='note new'>
-          <textarea
-              rows='8'
-              columns='10'
-              placeholder='Type to add note...'
-              value={noteText}
-              onChange={handleChange}
-          ></textarea>
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        //verify the note isn't empty or just whitespace, then do the things
+        if (noteText.trim().length > 0) {
+            let date = new Date();
+            let note = {
+                note: noteText,
+                createdAt: date.toLocaleDateString(),
+            };
+            addNote(note);
+            setNoteText('');
+        }
+    };
 
-    </div>
-  )
-}
+    return (
+        <div className='note new'>
+            <textarea
+                rows='8'
+                columns='10'
+                placeholder='Type to add note...'
+                value={noteText}
+                onChange={handleChange}
+            ></textarea>
 
-export default AddNote
+            <div className='note-footer'>
+                <small>{count - noteText.length} Characters Reamining</small>
+                <button onClick={handleSubmit} className='save'>
+                    Save Note
+                </button>
+            </div>
+        </div>
+    );
+};
+
+export default AddNote;
