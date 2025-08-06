@@ -1,26 +1,33 @@
 /* eslint-disable no-unused-vars */
-import { useEffect, useState } from 'react';
-import { databases } from './config/appwrite';
+import { useEffect,useState } from 'react';
+import { databases, DATABASE_ID, COLLECTION_ID } from './config/appwrite';
 import { ID } from 'appwrite';
 
 import NotesList from './components/NotesList';
+import Loading from './components/loading';
+
 import './styles.scss';
 
 const App = () => {
     const [notes, setNotes] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const DATABASE_ID = '689259080018977bb7bc';
-    const COLLECTION_ID = '6892591300058bb83ab1';
 
     useEffect(() => {
         getNotes();
-    }, []);
+    }, [notes]);
 
     const getNotes = async () => {
-        let res = await databases.listDocuments(
-            DATABASE_ID,
-            COLLECTION_ID);
-        setNotes(res.documents);
+        try {
+            let res = await databases.listDocuments(
+                DATABASE_ID,
+                COLLECTION_ID
+            );
+            setNotes(res.documents);
+            return setLoading(false);
+        } catch (e) {
+            console.log('get notes error:', e);
+        }
     };
 
     const addNote = async (newNote) => {
@@ -57,6 +64,7 @@ const App = () => {
 
     const deleteNote = async (id) => {
         const original = [...notes];
+        setLoading(true);
         try {
             databases.deleteDocument(
                 DATABASE_ID,
@@ -70,14 +78,15 @@ const App = () => {
         }
     };
 
-
     return (
         <div id='container'>
+            {loading && <Loading />}
             <NotesList
                 notes={notes}
                 addNote={addNote}
                 editNote={editNote}
                 deleteNote={deleteNote}
+                setLoading={setLoading}
             />
         </div>
     );

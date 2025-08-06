@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const AddNote = ({ addNote }) => {
+const AddNote = ({ addNote, setLoading }) => {
     const [noteText, setNoteText] = useState('');
     const count = 250;
 
@@ -15,6 +15,7 @@ const AddNote = ({ addNote }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         //verify the note isn't empty or just whitespace, then do the things
+        setLoading(true)
         if (noteText.trim().length > 0) {
             let date = new Date();
             let note = {

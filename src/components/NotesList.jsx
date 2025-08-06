@@ -1,7 +1,7 @@
 import AddNote from './AddNote';
 import Note from './Note';
 
-const NotesList = ({ notes, addNote,deleteNote, editNote }) => {
+const NotesList = ({ notes, addNote,deleteNote, editNote, setLoading }) => {
 
     return (
         <div className='wrapper'>
@@ -18,7 +18,7 @@ const NotesList = ({ notes, addNote,deleteNote, editNote }) => {
                     </div>
                 ))}
             </div>
-            <AddNote addNote={addNote} />
+            <AddNote addNote={addNote} setLoading={setLoading} />
         </div>
     );
 };
