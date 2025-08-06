@@ -23,7 +23,7 @@ const App = () => {
         setNotes(res.documents);
     };
 
-    const addNote =  async (newNote) => {
+    const addNote = async (newNote) => {
         //create copy of original
         const original = [notes];
 
@@ -34,26 +34,41 @@ const App = () => {
                 ID.unique(),
                 newNote,
             );
-            return getNotes()
+            return getNotes();
         } catch (e) {
             console.log('API error ', e.message);
             //if error, revert back to original
             setNotes(original);
         }
-    }
+    };
 
     const editNote = async (id, edits) => {
-            try {
-                return databases.updateDocument(
-                    DATABASE_ID,
-                    COLLECTION_ID,
-                    id,
-                    edits,
-                );
-            } catch (e) {
-                console.error(e.message);
-            }
-        };
+        try {
+            return databases.updateDocument(
+                DATABASE_ID,
+                COLLECTION_ID,
+                id,
+                edits,
+            );
+        } catch (e) {
+            console.error(e.message);
+        }
+    };
+
+    const deleteNote = async (id) => {
+        const original = [...notes];
+        try {
+            databases.deleteDocument(
+                DATABASE_ID,
+                COLLECTION_ID,
+                id);
+            return getNotes();
+        }
+        catch (e) {
+            console.log('delete  error:', e.message);
+            setNotes(original);
+        }
+    };
 
 
     return (
@@ -62,6 +77,7 @@ const App = () => {
                 notes={notes}
                 addNote={addNote}
                 editNote={editNote}
+                deleteNote={deleteNote}
             />
         </div>
     );

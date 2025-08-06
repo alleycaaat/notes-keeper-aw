@@ -95,8 +95,8 @@ textarea :focus {
 }
 .wrap-icons .icons:hover {
   border: none;
+  background-color: turquoise;
   border-radius: 20%;
-  background-color: lightGrey;
 }
 .wrap-icons .edit {
   font-size: 19px;
